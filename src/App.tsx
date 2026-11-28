@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import StockMarketPrediction from "./pages/StockMarketPrediction.tsx";
-import ErpRedesign from "./pages/ErpRedesign.tsx";
+import CollegeErpCaseStudy from "./pages/CollegeErpCaseStudy.tsx";
 import MoviesTime from "./pages/MoviesTime.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -20,7 +20,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
         <Route path="/projects/stock-market-prediction" element={<StockMarketPrediction />} />
-        <Route path="/projects/erp-redesign" element={<ErpRedesign />} />
+        <Route path="/projects/erp-redesign" element={<CollegeErpCaseStudy />} />
         <Route path="/projects/movies-time" element={<MoviesTime />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

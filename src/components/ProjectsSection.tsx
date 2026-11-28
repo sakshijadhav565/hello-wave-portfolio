@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Github, ExternalLink } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Github, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getErpCaseStudyImage } from "@/lib/erpCaseStudyAssets";
 import {
   Dialog,
   DialogContent,
@@ -248,6 +250,16 @@ function ProjectCard({
         {project.description}
       </p>
 
+      {project.title === "ERP Portal Redesign" && (
+        <Link
+          to="/projects/erp-redesign"
+          onClick={(event) => event.stopPropagation()}
+          className="mb-4 inline-flex items-center gap-1.5 font-body text-xs font-semibold text-secondary transition-colors hover:text-primary"
+        >
+          Continued in 2026 <ArrowRight size={13} />
+        </Link>
+      )}
+
       {/* Tech Stack Pills */}
       <div className="flex flex-wrap gap-2 mb-4">
         {project.techStack.map((tech) => (
@@ -297,6 +309,7 @@ function ProjectCard({
 export default function ProjectsSection() {
   const navigate = useNavigate();
   const { ref: titleRef, visible: titleVisible } = useScrollReveal(0.3);
+  const { ref: featuredRef, visible: featuredVisible } = useScrollReveal(0.12);
   const cardRefs = [useScrollReveal(0.15), useScrollReveal(0.15), useScrollReveal(0.15)];
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -330,6 +343,68 @@ export default function ProjectsSection() {
         >
           PROJECTS
         </h2>
+
+        <div
+          ref={featuredRef}
+          className={`mb-12 overflow-hidden rounded-lg border border-secondary/30 bg-gradient-to-br from-secondary/[0.08] via-background/95 to-primary/[0.07] shadow-2xl transition-all duration-700 ${featuredVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+        >
+          <div className="grid items-center gap-4 p-5 sm:p-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:p-9">
+            <div className="relative z-10">
+              <p className="mb-4 font-pixel text-[9px] uppercase text-secondary sm:text-[10px]">2026 — Case Study Phase</p>
+              <h3 className="max-w-2xl font-body text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+                College ERP Redesign: Research to Prototype
+              </h3>
+              <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-foreground/70 sm:text-base">
+                A phone-first student portal shaped by 6 research methods, 17 Figma screens, a tokenised UI kit, and a working front-end prototype.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["UI/UX Group Case Study", "Figma", "HTML/CSS/JavaScript", "Netlify"].map((chip) => (
+                  <span key={chip} className="rounded-full border border-secondary/25 bg-secondary/[0.06] px-3 py-1 font-body text-[10px] font-semibold text-secondary sm:text-xs">{chip}</span>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button type="button" onClick={() => navigate("/projects/erp-redesign")} className="gap-2">
+                  Read Case Study <ArrowRight size={15} />
+                </Button>
+                <Button asChild variant="outline" className="gap-2 border-secondary/30 text-secondary hover:bg-secondary/10">
+                  <a href="https://reliable-brioche-484a0e.netlify.app" target="_blank" rel="noopener noreferrer">
+                    Live Prototype <ExternalLink size={14} />
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative mx-auto min-h-[240px] w-full max-w-[500px] sm:min-h-[340px]">
+              <div className="absolute inset-x-0 top-3 overflow-hidden rounded-lg border border-foreground/15 bg-background p-1.5 shadow-2xl">
+                <img
+                  src={getErpCaseStudyImage("00-cover-desktop-home.jpg")}
+                  alt="College ERP desktop home dashboard"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[1.4] w-full rounded-md object-cover"
+                />
+              </div>
+              <div className="absolute bottom-1 left-[9%] z-10 w-[25%] overflow-hidden rounded-[18px] border border-foreground/25 bg-background p-1 shadow-2xl">
+                <img
+                  src={getErpCaseStudyImage("00-cover-mobile-home.jpg")}
+                  alt="College ERP mobile home screen"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[9/19] w-full rounded-[13px] object-cover"
+                />
+              </div>
+              <div className="absolute right-[5%] top-[24%] z-20 w-[24%] overflow-hidden rounded-[18px] border border-foreground/25 bg-background p-1 shadow-2xl">
+                <img
+                  src={getErpCaseStudyImage("00-cover-mobile-attendance.jpg")}
+                  alt="College ERP mobile attendance screen"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[9/19] w-full rounded-[13px] object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Timeline */}
         <div className="relative">
