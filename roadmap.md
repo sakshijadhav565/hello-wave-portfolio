@@ -1,7 +1,9 @@
 # Task roadmap
 
-- [ ] Build the College ERP case-study page with the supplied narrative, images, navigation, and lightbox.
-- [ ] Add the featured 2026 project card while keeping the existing ERP timeline entry.
-- [ ] Update route-aware navigation and app metadata required by the case study.
-- [ ] Verify desktop/mobile rendering, page interactions, and current build logs.
+- [x] Build the College ERP case-study page with the supplied narrative, images, navigation, and lightbox.
+- [x] Add the featured 2026 project card while keeping the existing ERP timeline entry.
+- [x] Update route-aware navigation and app metadata required by the case study.
+- [x] Restore all supplied images under `public/case-study/erp/` and use those paths on the case-study page and featured card.
+- [x] Frame the mobile-screen carousel in a centered phone frame with a 340px maximum width.
+- [x] Verify desktop/mobile rendering, image responses, interactions, and current build logs.
 - [ ] Commit the finished changes.

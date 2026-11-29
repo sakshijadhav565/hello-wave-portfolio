@@ -954,17 +954,30 @@ export default function CollegeErpCaseStudy() {
                 </p>
               </div>
             ) : (
-              <div className="mt-6 grid items-start gap-5 rounded-lg border border-foreground/10 bg-foreground/[0.025] p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_220px]" data-scroll-reveal="true">
+              <div className={`mt-6 grid items-start gap-5 rounded-lg border border-foreground/10 bg-foreground/[0.025] p-4 sm:p-6 ${screenTab === "mobile" ? "grid-cols-1" : "md:grid-cols-[minmax(0,1fr)_220px]"}`} data-scroll-reveal="true">
                 <div className="min-w-0">
-                  {currentScreen && (
+                  {currentScreen && (screenTab === "mobile" ? (
+                    <figure className="mx-auto w-full max-w-[340px]" data-scroll-reveal="true">
+                      <div className="overflow-hidden rounded-[2rem] border-[5px] border-foreground/25 bg-background p-2 shadow-2xl">
+                        <div aria-hidden="true" className="flex h-5 items-center justify-center">
+                          <span className="h-1 w-12 rounded-full bg-foreground/25" />
+                        </div>
+                        <ImageTrigger
+                          image={currentScreen}
+                          onOpen={openImage}
+                          imageClassName="aspect-[9/19] rounded-[1.5rem] object-contain bg-background/70"
+                        />
+                      </div>
+                    </figure>
+                  ) : (
                     <ArtifactFigure
                       image={currentScreen}
                       onOpen={openImage}
-                      imageClassName={screenTab === "mobile" ? "mx-auto aspect-[9/19] max-h-[620px] object-contain bg-background/70" : "aspect-[1.42] object-contain bg-background/70"}
+                      imageClassName="aspect-[1.42] object-contain bg-background/70"
                     />
-                  )}
+                  ))}
                 </div>
-                <div className="flex flex-row items-center justify-between gap-3 md:flex-col md:items-stretch md:justify-start">
+                <div className={screenTab === "mobile" ? "flex flex-col items-center gap-4 text-center" : "flex flex-row items-center justify-between gap-3 md:flex-col md:items-stretch md:justify-start"}>
                   <div>
                     <p className="font-mono text-xs uppercase text-secondary">{screenTab === "mobile" ? "Mobile screens" : "Desktop screens"}</p>
                     <p className="mt-2 text-sm leading-relaxed text-foreground/70">{currentScreen?.caption}</p>
