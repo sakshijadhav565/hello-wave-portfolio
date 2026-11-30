@@ -6,4 +6,5 @@
 - [x] Restore all supplied images under `public/case-study/erp/` and use those paths on the case-study page and featured card.
 - [x] Frame the mobile-screen carousel in a centered phone frame with a 340px maximum width.
 - [x] Verify desktop/mobile rendering, image responses, interactions, and current build logs.
-- [ ] Commit the finished changes.
+- [x] Replace the live ERP prototype URL everywhere on the case-study page and featured card.
+- [x] Commit the finished changes.

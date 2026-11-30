@@ -367,7 +367,7 @@ export default function ProjectsSection() {
                   Read Case Study <ArrowRight size={15} />
                 </Button>
                 <Button asChild variant="outline" className="gap-2 border-secondary/30 text-secondary hover:bg-secondary/10">
-                  <a href="https://reliable-brioche-484a0e.netlify.app" target="_blank" rel="noopener noreferrer">
+                  <a href="https://uiux-erp-prototype.netlify.app/" target="_blank" rel="noopener noreferrer">
                     Live Prototype <ExternalLink size={14} />
                   </a>
                 </Button>

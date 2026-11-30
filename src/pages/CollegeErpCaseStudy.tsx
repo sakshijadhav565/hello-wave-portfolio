@@ -530,7 +530,7 @@ export default function CollegeErpCaseStudy() {
                   We redesigned our college's student ERP portal end to end: from surveys, interviews, and cultural probes, to a tokenised UI kit in Figma, to a working front-end prototype.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <ExternalLinkButton href="https://reliable-brioche-484a0e.netlify.app" variant="secondary">
+                  <ExternalLinkButton href="https://uiux-erp-prototype.netlify.app/" variant="secondary">
                     <Play size={15} /> Live prototype
                   </ExternalLinkButton>
                   <ExternalLinkButton href="https://www.figma.com/design/3EdxdnAHRP0BdxJVnfWIBZ/Untitled?node-id=0-1&t=FQhqWmRtwnlcdeDS-1">
@@ -1024,7 +1024,7 @@ export default function CollegeErpCaseStudy() {
               <div className="flex items-center gap-2 text-sm text-foreground/60">
                 <span className="size-2 rounded-full bg-secondary" /> Live prototype
               </div>
-              <ExternalLinkButton href="https://reliable-brioche-484a0e.netlify.app" variant="secondary">
+              <ExternalLinkButton href="https://uiux-erp-prototype.netlify.app/" variant="secondary">
                 Open in new tab <ExternalLink size={14} />
               </ExternalLinkButton>
             </div>
@@ -1032,7 +1032,7 @@ export default function CollegeErpCaseStudy() {
               <div className="overflow-hidden rounded-[21px] border border-foreground/10 bg-background">
                 <iframe
                   title="Try the College ERP front-end prototype"
-                  src="https://reliable-brioche-484a0e.netlify.app"
+                  src="https://uiux-erp-prototype.netlify.app/"
                   className="h-[680px] w-full sm:h-[740px]"
                   loading="lazy"
                   allow="clipboard-read; clipboard-write"
@@ -1093,7 +1093,7 @@ export default function CollegeErpCaseStudy() {
           <section id="links" className="scroll-mt-32 py-12 md:py-16">
             <SectionHeading eyebrow="09 / Project links" title="Explore the work" description="The prototype, source design, and supporting research behind the case study." />
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              <ProjectLinkCard icon={<Play size={17} />} title="Live prototype (front end)" description="Working, responsive web app of the redesigned ERP" href="https://reliable-brioche-484a0e.netlify.app" />
+              <ProjectLinkCard icon={<Play size={17} />} title="Live prototype (front end)" description="Working, responsive web app of the redesigned ERP" href="https://uiux-erp-prototype.netlify.app/" />
               <ProjectLinkCard icon={<Layers3 size={17} />} title="Figma file" description="Final screens, UI kit, and variables" href="https://www.figma.com/design/3EdxdnAHRP0BdxJVnfWIBZ/Untitled?node-id=0-1&t=FQhqWmRtwnlcdeDS-1" />
               <ProjectLinkCard icon={<Smartphone size={17} />} title="Cultural probe kit" description="Inside My ERP World — the seven-probe digital kit" href="https://erp-probe-kit.netlify.app/" />
               <ProjectLinkCard icon={<FileText size={17} />} title="Full case study · group version" description="The complete process journey as a web page" href="https://claude.ai/artifact/FdNAmvppqJVKxWBqXxHoqj" />
